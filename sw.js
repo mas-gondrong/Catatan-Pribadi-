@@ -1,4 +1,4 @@
-const CACHE_NAME = "buku-catatan-shell-v5";
+const CACHE_NAME = "buku-catatan-shell-v6";
 const APP_SHELL = [
   "./", "./index.html", "./login.html", "./admin.html", "./catatan.html", "./editor.html",
   "./manifest.json", "./style.css",
@@ -18,13 +18,14 @@ self.addEventListener("fetch", event => {
   // Jangan pernah cache request Firebase atau data catatan pribadi.
   if (url.hostname.includes("firebaseio.com") || url.hostname.includes("googleapis.com") || url.hostname.includes("gstatic.com")) return;
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Network-first: selalu ambil versi terbaru dari server; cache hanya cadangan offline.
   event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
+    fetch(request).then(response => {
       if (response.ok && response.type === "basic") {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(() => caches.match("./login.html")))
+    }).catch(() => caches.match(request).then(cached => cached || caches.match("./login.html")))
   );
 });

@@ -9,7 +9,7 @@ logout?.addEventListener("click", async () => { await signOut(auth); location.re
 requireAdmin(async user => {
   document.querySelector("#userLabel").textContent = user.email || "Administrator";
   try {
-    const snap = await get(ref(db, "catatan"));
+    const snap = await get(ref(db, "catatan"), { source: "server" });
     const notes = [];
     if (snap.exists()) snap.forEach(child => notes.push({ id: child.key, ...child.val() }));
     notes.sort((a,b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));

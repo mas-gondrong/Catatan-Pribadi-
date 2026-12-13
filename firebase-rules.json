@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "catatan": {
+      ".read": "auth != null && auth.uid === 'GANTI_DENGAN_UID_ADMIN'",
+      ".write": "auth != null && auth.uid === 'GANTI_DENGAN_UID_ADMIN'"
+    }
+  }
+}

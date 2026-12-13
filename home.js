@@ -1,5 +1,4 @@
-import { auth, db, requireAdmin, signOut, ref, dateLabel } from "./firebase.js";
-import { onValue } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+import { auth, db, requireAdmin, signOut, dateLabel } from "./firebase.js";
 
 const grid = document.querySelector("#notesGrid");
 const countText = document.querySelector("#countText");
@@ -9,23 +8,19 @@ logout?.addEventListener("click", async () => { await signOut(auth); location.re
 
 requireAdmin(async user => {
   document.querySelector("#userLabel").textContent = user.email || "Administrator";
-
-  onValue(ref(db, "catatan"), async snap => {
+  try {
+    const token = await user.getIdToken();
+    const resp = await fetch(`${db.app.options.databaseURL}/catatan.json?auth=${token}`);
+    const data = await resp.json();
+    if (data && data.error) throw new Error(data.error);
     const notes = [];
-    if (snap.exists()) snap.forEach(child => notes.push({ id: child.key, ...child.val() }));
+    if (data && typeof data === "object") {
+      for (const [id, val] of Object.entries(data)) {
+        if (val && typeof val === "object") notes.push({ id, ...val });
+      }
+    }
     notes.sort((a,b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
-
-    let restInfo = "?";
-    try {
-      const token = await user.getIdToken();
-      const resp = await fetch(`${db.app.options.databaseURL}/catatan.json?auth=${token}`);
-      const data = await resp.json();
-      const arr = (data && typeof data === "object" && !data.error) ? Object.values(data) : [];
-      restInfo = `${arr.length} [${arr.map(n=>n.nomor).join(",")}]`;
-    } catch (e) { restInfo = `ERR:${e.message}`; }
-
-    countText.textContent = `onValue: ${notes.length} [${notes.map(n=>n.nomor).join(",")}] | REST: ${restInfo}`;
-
+    countText.textContent = `${notes.length} catatan tersimpan`;
     empty.hidden = notes.length !== 0;
     grid.innerHTML = "";
     for (const note of notes) {
@@ -42,10 +37,10 @@ requireAdmin(async user => {
       card.append(top,title,excerpt,date); grid.append(card);
     }
     if (!notes.length) grid.innerHTML = "";
-  }, error => {
-    countText.textContent = `onValue-ERROR: ${error.code || error.message}`;
-    grid.innerHTML = '<div class="loading-card error">Tidak dapat membaca catatan.</div>';
+  } catch (error) {
+    countText.textContent = "Gagal memuat data";
+    grid.innerHTML = '<div class="loading-card error">Tidak dapat membaca catatan. Periksa Firebase Rules.</div>';
     empty.hidden = true;
-  });
+  }
 });
 function safeColor(value) { return ["pink","yellow","blue","green","purple","orange"].includes(value) ? value : "pink"; }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7e8f1">
+  <meta name="description" content="Buku Catatan Digital pribadi.">
+  <title>BUKU CATATAN</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">✿</span><span>BUKU CATATAN<small>ruang kecil untuk banyak cerita</small></span></a>
+      <div class="top-actions"><span id="userLabel" class="user-label"></span><button id="logoutBtn" class="icon-button" title="Keluar" aria-label="Keluar">↪</button></div>
+    </header>
+    <main class="page">
+      <section class="hero hero-home">
+        <div><span class="eyebrow">PRIVATE DIGITAL JOURNAL</span><h1>Semua ceritamu,<br><em>dalam satu tempat.</em></h1><p>Catatan pribadi yang tersimpan rapi dan hanya dapat dibuka oleh administrator.</p></div>
+        <div class="hero-art" aria-hidden="true"><span class="art-paper">✎</span><span class="art-star">✦</span><span class="art-heart">♥</span></div>
+      </section>
+      <section class="section-heading"><div><span class="eyebrow">KOLEKSI PRIBADI</span><h2>Daftar catatan</h2><p id="countText" class="muted">Memuat catatan…</p></div><a class="button button-primary" href="./editor.html">＋ Catatan baru</a></section>
+      <div id="notesGrid" class="notes-grid"><div class="loading-card">Menyiapkan buku catatan…</div></div>
+      <p id="emptyState" class="empty-state" hidden>Belum ada catatan. Buat catatan pertamamu melalui tombol “Catatan baru”.</p>
+    </main>
+    <footer class="footer">BUKU CATATAN <span>•</span> ruang pribadi milikmu</footer>
+  </div>
+  <script type="module" src="./js/home.js"></script>
+  <script src="./register-sw.js"></script>
+</body>
+</html>

@@ -1,9 +1,9 @@
-const CACHE_NAME = "buku-catatan-shell-v4";
+const CACHE_NAME = "buku-catatan-shell-v2";
 const APP_SHELL = [
   "./", "./index.html", "./login.html", "./admin.html", "./catatan.html", "./editor.html",
-  "./manifest.json", "./css/style.css",
-  "./js/firebase-config.js", "./js/firebase.js", "./js/login.js", "./js/home.js",
-  "./js/admin.js", "./js/catatan.js", "./js/editor.js", "./assets/icon.svg"
+  "./manifest.json", "./style.css",
+  "./firebase-config.js", "./firebase.js", "./login.js", "./home.js",
+  "./admin.js", "./catatan.js", "./editor.js", "./icon.svg"
 ];
 
 self.addEventListener("install", event => {

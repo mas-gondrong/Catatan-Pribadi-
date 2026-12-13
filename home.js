@@ -13,7 +13,7 @@ requireAdmin(async user => {
     const notes = [];
     if (snap.exists()) snap.forEach(child => notes.push({ id: child.key, ...child.val() }));
     notes.sort((a,b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
-    countText.textContent = `${notes.length} catatan tersimpan`;
+    countText.textContent = `DIAG|hal:${location.pathname}|db:${(db.app.options.databaseURL || "?")}|nomor:${notes.map(n => n.nomor).join(",") || "kosong"}|jumlah:${notes.length}`;
     empty.hidden = notes.length !== 0;
     grid.innerHTML = "";
     for (const note of notes) {
@@ -31,8 +31,9 @@ requireAdmin(async user => {
     }
     if (!notes.length) grid.innerHTML = "";
   } catch (error) {
+    countText.textContent = `DIAG-GAGAL|hal:${location.pathname}|db:${(db.app.options.databaseURL || "?")}|error:${(error && (error.code || error.message)) || "tidak diketahui"}`;
     grid.innerHTML = '<div class="loading-card error">Tidak dapat membaca catatan. Periksa Firebase Rules.</div>';
-    countText.textContent = "Gagal memuat data";
+    empty.hidden = true;
   }
 });
 function safeColor(value) { return ["pink","yellow","blue","green","purple","orange"].includes(value) ? value : "pink"; }

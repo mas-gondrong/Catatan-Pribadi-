@@ -13,4 +13,4 @@ export const firebaseConfig = {
 
 // WAJIB diganti dengan UID akun admin dari Firebase Authentication.
 // Jangan isi dengan email. UID dapat ditemukan pada Authentication > Users.
-export const ADMIN_UID = "GANTI_DENGAN_UID_ADMIN";
+export const ADMIN_UID = "nroiwQvEpbNF7dYAm3lMIyToCwD3";

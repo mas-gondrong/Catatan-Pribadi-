@@ -2,8 +2,17 @@
 <html lang="id">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7e8f1"><title>Login Admin — BUKU CATATAN</title>
+  <meta name="theme-color" content="#1a1220"><title>Login Admin — BUKU CATATAN</title>
   <link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    /* Background full-screen + scrim untuk legibilitas teks di luar kartu */
+    .login-page{min-height:100vh;background:#1a1220 url("./login-bg.jpg") center/cover no-repeat;position:relative}
+    .login-page::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,12,24,.55) 0%,rgba(20,12,24,.35) 50%,rgba(20,12,24,.62) 100%);z-index:0}
+    .login-wrap{position:relative;z-index:1}
+    .login-brand{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+    .login-foot{color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+    .login-card{background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  </style>
 </head>
 <body class="login-page">
   <main class="login-wrap">

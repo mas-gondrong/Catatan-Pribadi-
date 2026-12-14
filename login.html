@@ -5,13 +5,26 @@
   <meta name="theme-color" content="#1a1220"><title>Login Admin — BUKU CATATAN</title>
   <link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
-    /* Background full-screen + scrim untuk legibilitas teks di luar kartu */
+    /* Background foto full-screen + scrim gelap untuk legibilitas */
     .login-page{min-height:100vh;background:#1a1220 url("./login-bg.jpg") center/cover no-repeat;position:relative}
-    .login-page::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,12,24,.55) 0%,rgba(20,12,24,.35) 50%,rgba(20,12,24,.62) 100%);z-index:0}
+    .login-page::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,12,24,.58) 0%,rgba(20,12,24,.42) 50%,rgba(20,12,24,.65) 100%);z-index:0}
     .login-wrap{position:relative;z-index:1}
     .login-brand{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
     .login-foot{color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-    .login-card{background:rgba(255,255,255,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    /* Panel kartu dihilangkan — teks & form mengambang langsung di atas foto */
+    .login-card{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+    .login-illustration{filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+    .login-card .eyebrow{color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+    .login-card h1{color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.55)}
+    .login-card h1 em{color:#f5c8d8;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+    .login-card .muted{color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+    .login-card label{color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+    .login-card input{background:rgba(20,12,24,.5);border:1px solid rgba(255,255,255,.3);color:#fff}
+    .login-card input::placeholder{color:rgba(255,255,255,.55)}
+    .login-card input:focus{border-color:rgba(255,255,255,.65);box-shadow:0 0 0 3px rgba(255,255,255,.2);background:rgba(20,12,24,.6)}
+    .login-card .form-message{color:#9fe6c4;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+    .login-card .form-message.error{color:#ff9aab}
+    .login-card .button-primary{box-shadow:0 10px 28px rgba(0,0,0,.45)}
   </style>
 </head>
 <body class="login-page">

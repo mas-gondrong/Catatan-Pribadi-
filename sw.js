@@ -1,4 +1,4 @@
-const CACHE_NAME = "buku-catatan-shell-v25";
+const CACHE_NAME = "buku-catatan-shell-v26";
 const APP_SHELL = [
   "./", "./index.html", "./login.html", "./admin.html", "./catatan.html", "./editor.html",
   "./manifest.json", "./style.css",

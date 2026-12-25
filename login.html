@@ -7,7 +7,7 @@
   <style>
     /* Background foto full-screen + scrim gelap untuk legibilitas */
     .login-page{min-height:100vh;background:#1a1220 url("./login-bg.jpg") center/cover no-repeat;position:relative}
-    .login-page::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,12,24,.58) 0%,rgba(20,12,24,.25) 50%,rgba(20,12,24,.65) 100%);z-index:0}
+    .login-page::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,12,24,.58) 0%,rgba(20,12,24,.42) 50%,rgba(20,12,24,.65) 100%);z-index:0}
     .login-wrap{position:relative;z-index:1}
     .login-brand{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
     .login-foot{color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(0,0,0,.5)}
@@ -25,6 +25,9 @@
     .login-card .form-message{color:#9fe6c4;text-shadow:0 1px 6px rgba(0,0,0,.5)}
     .login-card .form-message.error{color:#ff9aab}
     .login-card .button-primary{box-shadow:0 10px 28px rgba(0,0,0,.45)}
+    /* Tautan lupa kata sandi */
+    .reset-link{display:block;margin:14px auto 0;background:none;border:none;cursor:pointer;font-size:12px;font-weight:700;color:rgba(255,255,255,.75);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+    .reset-link:hover{color:#fff}
   </style>
 </head>
 <body class="login-page">
@@ -37,6 +40,7 @@
         <label for="email">Email administrator</label><input id="email" type="email" autocomplete="username" placeholder="nama@email.com" required>
         <label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
         <button class="button button-primary button-full" type="submit" id="loginBtn">Masuk ke Buku Catatan</button>
+        <button type="button" id="resetBtn" class="reset-link">Lupa kata sandi?</button>
       </form>
       <p id="loginMessage" class="form-message" role="status"></p>
     </section>
